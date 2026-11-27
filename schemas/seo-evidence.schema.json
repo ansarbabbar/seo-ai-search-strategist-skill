@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEO Finding Evidence",
+  "type": "object",
+  "required": [
+    "id",
+    "severity",
+    "category",
+    "observation",
+    "source",
+    "checked_at",
+    "confidence",
+    "recommendation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        "Monitor"
+      ]
+    },
+    "category": {
+      "type": "string"
+    },
+    "url_or_template": {
+      "type": "string"
+    },
+    "observation": {
+      "type": "string"
+    },
+    "root_cause": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "affected_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "confidence": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "impact": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string"
+    },
+    "validation": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
