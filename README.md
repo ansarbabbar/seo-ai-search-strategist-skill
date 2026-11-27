@@ -1,60 +1,58 @@
-# SEO AI Search Strategist V2.0
+# SEO AI Search Strategist V3.0
 
-Advanced workspace-scoped Antigravity skill for SEO research, technical diagnostics, implementation planning, GEO/AI visibility benchmarking, competitor intelligence, and reporting.
+A workspace-scoped SEO and AI-search operations skill for Google Antigravity. It supports WordPress, Laravel, Next.js/React, and custom-coded websites, with dedicated workflows for technical SEO, keyword research, competitors, content, AI-search measurement, crawler governance, agent-ready UX, migrations, and reporting.
 
-## Install
+## Install in Antigravity
 
-Copy this folder into the target repository:
+Clone this repository into the workspace skill directory:
 
-```text
-<workspace-root>/
-└── .agents/
-    └── skills/
-        └── seo-ai-search-strategist/
-            ├── SKILL.md
-            ├── references/
-            ├── workflows/
-            ├── templates/
-            ├── scripts/
-            └── schemas/
+```bash
+git clone https://github.com/ansarbabbar/seo-ai-search-strategist.git .agents/skills/seo-ai-search-strategist
 ```
 
-Antigravity workspace skills are loaded from `<workspace-root>/.agents/skills/<skill-folder>/`. They can be committed to the project repository for team reuse. Invoke with `/seo-ai-search-strategist` where slash invocation is supported, or let the agent select it automatically based on the task. If newly added skills are not detected, reload skills or start a new agent session.
+Or download the V3.0 release ZIP and extract its contents into:
 
-## What's new in V2.0
+```text
+<workspace-root>/.agents/skills/seo-ai-search-strategist/
+```
 
-- Competitor and SERP intelligence workflow.
-- Keyword discovery, clustering, intent classification and URL mapping workflow.
-- Technical SEO automation scripts for sitemap inventory, crawl checks, on-page extraction, metadata audits, and internal-link discovery.
-- Backlink CSV analysis and opportunity triage.
-- GEO/AI visibility prompt benchmark protocol and scorecard.
-- Content gap, topical map, content decay and editorial planning workflows.
-- Search Console / Analytics / PageSpeed data integration guidance.
-- Safer implementation, privacy, approval, reproducibility and QA gates.
-- Expanded templates, schemas and evidence standards.
+Antigravity 2.0 and its CLI also support global skill installation under `~/.gemini/config/skills/seo-ai-search-strategist/`. For a shared project skill, prefer the workspace `.agents/skills/` location and commit it to version control. Invoke it with `/seo-ai-search-strategist` where slash-command invocation is supported, or let Antigravity select it from the task description. Reload skills or start a new session after installation when needed.
+
+## What V3 adds
+
+- Current AI-search measurement playbooks for Google's Search generative-AI performance report and Bing Webmaster Tools AI Performance.
+- Explicit separation of AI search crawlers, model-training crawlers, user-triggered fetchers, referral analytics, and browser-agent task success.
+- Provider-specific crawler governance for Google, OpenAI, Anthropic, Perplexity, and Bing, with owner approval required before access-control changes.
+- Agent-ready UX audit guidance grounded in DOM, accessibility-tree, and rendered-page behavior.
+- Improved ecommerce/local search guidance, evidence tracking, and implementation QA.
+- New read-only diagnostic scripts and unit tests.
+- Corrected V2 manifest/reference drift; all listed files exist in this V3 package.
 
 ## First run
 
-Start with a read-only audit:
+Start with a read-only baseline:
 
 ```text
 /seo-ai-search-strategist
-Run a read-only SEO discovery and baseline for this project. Identify the stack, templates, current metadata/schema/sitemap/robots implementation, crawlable routes, and measurement data available. Do not modify files. Report evidence, gaps, and a prioritized plan.
+Run a read-only SEO and AI-search baseline for this workspace. Identify the site stack, key templates, SEO metadata/schema owners, robots and sitemap configuration, and available measurement sources. Inspect representative routes. Separate standard search performance, AI citations/impressions, crawler activity, and agent task usability. Do not modify files. Return evidence, limitations, and a prioritized roadmap.
 ```
 
-## Useful task prompts
+## Package map
 
-- "Build a keyword universe from these Search Console and keyword-tool exports. Cluster by intent and map clusters to existing or proposed URLs."
-- "Analyze these competitor URLs and SERP exports. Identify content gaps and defensible differentiation. Do not invent keyword metrics."
-- "Run a read-only technical crawl of the staging domain. Check status codes, titles, descriptions, canonicals, robots, headings, images and internal links."
-- "Analyze this backlink export. Separate relevant editorial links, neutral links, suspicious patterns and outreach opportunities. Do not recommend disavow from a vendor toxicity score alone."
-- "Create a controlled AI visibility baseline for these 30 prompts across the selected engines and locale. Record citations and methodology."
-- "Implement the approved metadata and sitemap fixes on a branch, test representative routes, and report before/after."
+- `SKILL.md` — primary instructions and decision tree.
+- `references/` — platform, stack, content, technical, AI search, crawler, and agent UX knowledge.
+- `workflows/` — task-specific execution playbooks.
+- `scripts/` — bounded diagnostics and data normalizers; inspect `--help` before running.
+- `tests/` — standard-library unit tests.
+- `schemas/` — JSON schemas for evidence and AI-visibility observations.
+- `templates/` — reusable audit, migration, reporting, keyword, competitor, backlink, and AI benchmark templates.
 
-## Script safety
+## Safety and limitations
 
-Read `scripts/README.md`. Run each script with `--help` first. Network scripts only check URLs explicitly provided. Use only domains you own or have permission to test; keep concurrency low and obey rate limits. Never commit credentials.
+The scripts do not connect automatically to private Search Console, Analytics, Bing, backlink, or AI-platform accounts. Analyze user-supplied exports unless an authorized API integration is separately configured. Network scripts are diagnostic helpers, not full search-engine crawlers. A robots.txt parser does not prove that a provider can fetch a page through a CDN/WAF, and a self-declared bot user-agent does not prove request authenticity.
 
-## Limitations
+The skill defaults to read-only audits. It requires explicit authorization before changing production code, robots.txt, WAF rules, DNS, feeds, indexation directives, redirects, or publishing content. It does not guarantee rankings, indexing, AI citations, referrals, or agent completion.
 
-This package does not itself connect Search Console, Analytics, backlink platforms, or AI engines. It can analyze exports and public site data. API access requires separately configured OAuth/API credentials and approved integrations. The skill does not grant production access or guarantee rankings, indexing, rich results, or AI citations.
+## Version
+
+V3.0.0 — 27 November 2026.

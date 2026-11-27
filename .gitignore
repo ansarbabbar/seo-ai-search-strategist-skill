@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+robots-ai-audit.json
+ai-visibility-normalized.csv
+ai-bot-log-summary.csv

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GEO Prompt Observation",
+  "type": "object",
+  "required": [
+    "engine",
+    "locale",
+    "tested_at",
+    "prompt",
+    "brand_mentioned",
+    "answer_accuracy"
+  ],
+  "properties": {
+    "engine": {
+      "type": "string"
+    },
+    "interface": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "tested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prompt_id": {
+      "type": "string"
+    },
+    "prompt_category": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "brand_mentioned": {
+      "type": "boolean"
+    },
+    "mention_context": {
+      "type": "string"
+    },
+    "cited_domain": {
+      "type": "string"
+    },
+    "cited_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "citation_position": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answer_accuracy": {
+      "enum": [
+        "Accurate",
+        "Partially accurate",
+        "Inaccurate",
+        "Not assessed"
+      ]
+    },
+    "repeat_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
